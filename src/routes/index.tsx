@@ -104,7 +104,7 @@ function Index() {
               <div>
                 <dt className="text-[11px] font-bold uppercase opacity-70">Starting at</dt>
                 <dd className="font-display text-2xl text-gold">₹49</dd>
-                <div className="absolute -center -left-0 rounded-2xl bg-red px-4 py-3 text-red-foreground shadow-[var(--shadow-lift)]">
+                <div className="absolute -center -left-0 rounded-2xl bg-red px-3 py-2 text-red-foreground shadow-[var(--shadow-lift)]">
               <p className="font-display text-xl uppercase">{site.offer.headline}</p>
               <p className="text-[11px] font-bold opacity-90">{site.offer.note}</p>
             </div>
