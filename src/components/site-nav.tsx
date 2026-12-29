@@ -32,7 +32,7 @@ export function SiteNav() {
 
   return (
     <>
-      <div className="w-full bg-red-600 px-15 py-2.5 text-center text-base font-medium text-white">
+      <div className="w-full bg-red-600 px-15 py-2.5 text-center text-xs font-medium text-white">
         All food images are for illustrative purposes only and are not real.
       </div>
 
