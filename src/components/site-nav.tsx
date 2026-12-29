@@ -31,96 +31,102 @@ export function SiteNav() {
   const { count, setOpen: setCartOpen } = useCart();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-navy/10 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-2.5 sm:px-6">
-        <Logo />
+    <>
+      <div className="w-full bg-red-600 px-15 py-2.5 text-center text-base font-medium text-white">
+        All food images are for illustrative purposes only and are not real.
+      </div>
 
-        <nav className="hidden min-w-0 items-center justify-center gap-1 lg:flex">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              activeOptions={{ exact: l.to === "/" }}
-              activeProps={{ className: "text-red" }}
-              className="rounded-full px-3.5 py-2 text-sm font-extrabold tracking-wide text-navy uppercase transition-colors hover:text-red"
+      <header className="sticky top-0 z-50 w-full border-b border-navy/10 bg-background/90 backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-2.5 sm:px-6">
+          <Logo />
+
+          <nav className="hidden min-w-0 items-center justify-center gap-1 lg:flex">
+            {links.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                activeOptions={{ exact: l.to === "/" }}
+                activeProps={{ className: "text-red" }}
+                className="rounded-full px-3.5 py-2 text-sm font-extrabold tracking-wide text-navy uppercase transition-colors hover:text-red"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center justify-end gap-1.5">
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="hidden size-9 place-items-center rounded-full text-navy transition-colors hover:bg-secondary hover:text-red sm:grid"
             >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center justify-end gap-1.5">
-          <a
-            href={site.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Instagram"
-            className="hidden size-9 place-items-center rounded-full text-navy transition-colors hover:bg-secondary hover:text-red sm:grid"
-          >
-            <Instagram className="size-5" />
-          </a>
-          <a
-            href={waLink("Hi American Cafe! I'd like to place a pickup order.")}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="WhatsApp"
-            className="hidden size-9 place-items-center rounded-full text-veg transition-colors hover:bg-secondary sm:grid"
-          >
-            <WhatsAppIcon className="size-5" />
-          </a>
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            aria-label="Open cart"
-            className="relative grid size-9 place-items-center rounded-full text-navy transition-colors hover:bg-secondary"
-          >
-            <ShoppingBag className="size-5" />
-            {count > 0 ? (
-              <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-red px-1 text-[10px] font-extrabold text-red-foreground">
-                {count}
-              </span>
-            ) : null}
-          </button>
-          <Button asChild variant="red" size="sm" className="hidden rounded-full font-extrabold uppercase sm:inline-flex">
-            <Link to="/menu">Order Now</Link>
-          </Button>
-          <button
-            type="button"
-            aria-label="Open menu"
-            onClick={() => setOpen((v) => !v)}
-            className="grid size-9 place-items-center rounded-full text-navy lg:hidden"
-          >
-            {open ? <X className="size-6" /> : <MenuIcon className="size-6" />}
-          </button>
+              <Instagram className="size-5" />
+            </a>
+            <a
+              href={waLink("Hi American Cafe! I'd like to place a pickup order.")}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="hidden size-9 place-items-center rounded-full text-veg transition-colors hover:bg-secondary sm:grid"
+            >
+              <WhatsAppIcon className="size-5" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label="Open cart"
+              className="relative grid size-9 place-items-center rounded-full text-navy transition-colors hover:bg-secondary"
+            >
+              <ShoppingBag className="size-5" />
+              {count > 0 ? (
+                <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-red px-1 text-[10px] font-extrabold text-red-foreground">
+                  {count}
+                </span>
+              ) : null}
+            </button>
+            <Button asChild variant="red" size="sm" className="hidden rounded-full font-extrabold uppercase sm:inline-flex">
+              <Link to="/menu">Order Now</Link>
+            </Button>
+            <button
+              type="button"
+              aria-label="Open menu"
+              onClick={() => setOpen((v) => !v)}
+              className="grid size-9 place-items-center rounded-full text-navy lg:hidden"
+            >
+              {open ? <X className="size-6" /> : <MenuIcon className="size-6" />}
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div
-        className={cn(
-          "overflow-hidden border-t border-navy/10 bg-background transition-[max-height] duration-300 lg:hidden",
-          open ? "max-h-96" : "max-h-0",
-        )}
-      >
-        <nav className="flex flex-col px-4 py-2">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              onClick={() => setOpen(false)}
-              activeOptions={{ exact: l.to === "/" }}
-              activeProps={{ className: "text-red" }}
-              className="border-b border-border/60 py-3 text-sm font-extrabold text-navy uppercase last:border-0"
-            >
-              {l.label}
-            </Link>
-          ))}
-          <Button asChild variant="red" className="my-3 rounded-full font-extrabold uppercase">
-            <Link to="/menu" onClick={() => setOpen(false)}>
-              Order for Pickup
-            </Link>
-          </Button>
-        </nav>
-      </div>
-    </header>
+        <div
+          className={cn(
+            "overflow-hidden border-t border-navy/10 bg-background transition-[max-height] duration-300 lg:hidden",
+            open ? "max-h-96" : "max-h-0",
+          )}
+        >
+          <nav className="flex flex-col px-4 py-2">
+            {links.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                onClick={() => setOpen(false)}
+                activeOptions={{ exact: l.to === "/" }}
+                activeProps={{ className: "text-red" }}
+                className="border-b border-border/60 py-3 text-sm font-extrabold text-navy uppercase last:border-0"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <Button asChild variant="red" className="my-3 rounded-full font-extrabold uppercase">
+              <Link to="/menu" onClick={() => setOpen(false)}>
+                Order for Pickup
+              </Link>
+            </Button>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

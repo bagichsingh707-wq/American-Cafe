@@ -20,7 +20,7 @@ export const site = {
   pickupOnlyNotice: "Pickup Only — We currently do not offer home delivery.",
   offer: {
     title: "Tuesday & Friday Pizza Offer",
-    headline: "BUY 1 MEDIUM PIZZA GET 1 FREE",
+    headline: "BUY 1 Large PIZZA GET 1 Small FREE",
     note: "Tuesday & Friday Only",
   },
 } as const;

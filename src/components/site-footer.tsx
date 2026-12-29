@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Phone } from "lucide-react";
-import logoAsset from "@/assets/logo.png.asset.json";
+import logoAsset from "@/assets/american-cafe-logo.png";
 import { site } from "@/data/site";
 import { WhatsAppIcon } from "@/components/site-nav";
 import { waLink } from "@/lib/whatsapp";
@@ -20,7 +20,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <img
-            src={logoAsset.url}
+            src={logoAsset}
             alt="American Cafe logo"
             loading="lazy"
             width={915}

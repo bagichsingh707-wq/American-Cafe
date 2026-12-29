@@ -73,7 +73,7 @@ function Index() {
               <Flame className="size-3.5" /> Pickup Only — No Delivery
             </span>
             <p className="script mt-5 text-3xl text-gold">{site.tagline}</p>
-            <h1 className="mt-2 text-5xl leading-[0.95] text-navy-foreground uppercase sm:text-6xl lg:text-7xl">
+            <h1 className=" font-sembold mt-2 text-5xl leading-[0.95] text-navy-foreground uppercase sm:text-6xl lg:text-7xl">
               American Cafe
             </h1>
             <p className="mt-5 max-w-lg text-base text-navy-foreground/80">
@@ -104,6 +104,10 @@ function Index() {
               <div>
                 <dt className="text-[11px] font-bold uppercase opacity-70">Starting at</dt>
                 <dd className="font-display text-2xl text-gold">₹49</dd>
+                <div className="absolute -center -left-0 rounded-2xl bg-red px-5 py-4 text-red-foreground shadow-[var(--shadow-lift)]">
+              <p className="font-display text-xl uppercase">{site.offer.headline}</p>
+              <p className="text-[11px] font-bold opacity-90">{site.offer.note}</p>
+            </div>
               </div>
             </dl>
           </div>
@@ -114,10 +118,7 @@ function Index() {
               alt="Signature American Cafe meal"
               className="floaty aspect-square w-full rounded-[2rem] object-cover shadow-[var(--shadow-lift)]"
             />
-            <div className="absolute -bottom-5 -left-5 rounded-2xl bg-red px-5 py-4 text-red-foreground shadow-[var(--shadow-lift)]">
-              <p className="font-display text-xl uppercase">{site.offer.headline}</p>
-              <p className="text-[11px] font-bold opacity-90">{site.offer.note}</p>
-            </div>
+            
           </div>
         </div>
       </section>
