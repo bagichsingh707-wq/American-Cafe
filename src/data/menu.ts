@@ -92,7 +92,7 @@ export const menuItems: MenuItem[] = [
   item("veg-wraps", true, "Crispy Paneer Wrap", 130),
   item("veg-wraps", true, "Paneer Tandoori Wrap", 140),
   // Sandwich
-  item("veg-sandwich", true, "Veg Sandwich", 70),
+  item("veg-sandwich", true, "Veg Sandwich", 80),
   item("veg-sandwich", true, "Veg Tandoori Sandwich", 100),
   item("veg-sandwich", true, "Cheese Corn Sandwich", 120),
   item("veg-sandwich", true, "Crush Paneer Sandwich", 130),
